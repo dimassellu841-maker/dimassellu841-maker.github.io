@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+<meta name="theme-color" content="#090909">
+<title>OLIVER-501 | Security Researcher</title>
+<style>
+:root{--red:#ff303b;--bg:#090909;--panel:#151515;--muted:#999}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 50% -20%,#381014 0,#090909 45%);color:#f5f5f5;font:15px system-ui,Arial;min-height:100vh}
+header{height:68px;display:flex;align-items:center;justify-content:space-between;padding:0 17px;border-bottom:1px solid #332023;background:#0c0c0ceF;position:sticky;top:0;z-index:2}
+.brand{font-weight:900;letter-spacing:2px;font-size:19px}.brand span{color:var(--red)}.status{font-size:11px;color:#aaa}
+main{max-width:850px;margin:auto;padding:18px 14px 130px}
+.hero{padding:20px 18px;border:1px solid #482126;border-radius:18px;background:linear-gradient(135deg,#211013,#111);box-shadow:0 10px 35px #0008}
+.orb{width:54px;height:54px;border-radius:50%;display:grid;place-items:center;background:#300d12;border:1px solid var(--red);color:#ff5360;font-size:25px;box-shadow:0 0 25px #ff263833}
+h1{font-size:23px;margin:12px 0 5px}.sub{color:#aaa;font-size:13px;line-height:1.5}
+.toolbar{display:flex;gap:8px;margin:15px 0;flex-wrap:wrap}
+button{border:1px solid #57252b;background:#241215;color:#fff;padding:10px 13px;border-radius:11px;font-weight:650}
+button.primary{background:var(--red);color:#fff;border-color:var(--red)}
+button:disabled{opacity:.5}
+#chat{display:flex;flex-direction:column;gap:12px;margin-top:18px}
+.msg{max-width:90%;padding:13px 15px;border-radius:15px;line-height:1.5;white-space:pre-wrap;overflow-wrap:anywhere}
+.ai{align-self:flex-start;background:#191919;border:1px solid #333;border-bottom-left-radius:4px}
+.user{align-self:flex-end;background:#55171e;border:1px solid #9b303b;border-bottom-right-radius:4px}
+.composer{position:fixed;bottom:0;left:0;right:0;padding:12px max(12px,calc((100vw - 820px)/2));background:#0b0b0bf2;border-top:1px solid #332023;display:flex;gap:8px}
+textarea,input,select{background:#171717;color:#fff;border:1px solid #444;border-radius:11px;padding:12px;font:inherit;width:100%;outline:none}
+textarea:focus,input:focus,select:focus{border-color:var(--red)}
+.composer textarea{resize:none;height:48px;max-height:110px}
+.panel{margin-top:16px;padding:16px;border:1px solid #333;border-radius:15px;background:#121212}
+.panel h3{margin:0 0 12px;font-size:15px}.field{margin:11px 0}.field label{display:block;color:#bbb;font-size:12px;margin-bottom:6px}
+.hint{font-size:11px;color:#999;line-height:1.5}.hidden{display:none}.red{color:#ff6670}
+</style>
+</head>
+<body>
+<header><div><div class="brand">OLIVER <span>AI</span></div><div class="status">PERSONAL INTELLIGENCE</div></div><button id="settingsBtn">⚙</button></header>
+<main>
+<section class="hero"><div class="orb">✦</div><h1>Halo, saya OLIVER.</h1><div class="sub">Asisten AI pribadi yang pintar, ramah, dan siap membantu berbagai pekerjaan. Pilih dan hubungkan otak AI milikmu di pengaturan.</div></section>
+<div class="toolbar"><button id="newChat">＋ Chat baru</button><button id="toggleSettings">Pengaturan otak</button><span class="hint" id="connection">Mode demo aktif</span></div>
+<section id="settings" class="panel hidden">
+<h3>Pengaturan <span class="red">Otak AI</span></h3>
+<div class="field"><label>Nama asisten</label><input id="assistantName" value="OLIVER AI"></div>
+<div class="field"><label>Endpoint backend (URL server milikmu)</label><input id="endpoint" value="http://127.0.0.1:8787/chat" placeholder="https://server-kamu.example/chat"></div>
+<div class="field"><label>Karakter / instruksi sistem</label><textarea id="systemPrompt" rows="3">Kamu adalah OLIVER AI, asisten yang pintar, ramah, jujur, dan membantu berbagai pekerjaan. Jawab dalam Bahasa Indonesia kecuali diminta lain.</textarea></div>
+<div class="field"><label>Model (diatur pada backend)</label><input value="Dipilih dari konfigurasi backend" disabled></div>
+<div class="toolbar"><button class="primary" id="saveSettings">Simpan pengaturan</button><button id="testConnection">Tes koneksi</button></div>
+<p class="hint">Keamanan: jangan masukkan API key di sini. Simpan API key hanya di backend/server. Endpoint ini harus milikmu atau penyedia yang kamu percaya.</p>
+</section>
+<div id="chat" aria-live="polite"><div class="msg ai">Halo! Saya OLIVER AI. Saat ini saya berjalan dalam mode demo. Hubungkan backend AI di pengaturan untuk mengaktifkan jawaban dari model sungguhan.</div></div>
+</main>
+<div class="composer"><textarea id="message" rows="1" placeholder="Tulis pesan untuk OLIVER AI..."></textarea><button class="primary" id="send">Kirim</button></div>
+<script>
+const $=id=>document.getElementById(id);
+const defaults={name:"OLIVER AI",endpoint:"http://127.0.0.1:8787/chat",system:"Kamu adalah OLIVER AI, asisten yang pintar, ramah, jujur, dan membantu berbagai pekerjaan. Jawab dalam Bahasa Indonesia kecuali diminta lain."};
+let config={...defaults,...JSON.parse(localStorage.getItem("oliverConfig")||"{}")};
+function loadConfig(){ $("assistantName").value=config.name;$("endpoint").value=config.endpoint;$("systemPrompt").value=config.system; }
+function saveConfig(){config={name:$("assistantName").value.trim()||defaults.name,endpoint:$("endpoint").value.trim(),system:$("systemPrompt").value.trim()||defaults.system};localStorage.setItem("oliverConfig",JSON.stringify(config));$("connection").textContent="Pengaturan tersimpan";$("settings").classList.add("hidden");}
+function add(text,role){const el=document.createElement("div");el.className="msg "+role;el.textContent=text;$("chat").appendChild(el);window.scrollTo(0,document.body.scrollHeight);return el;}
+async function send(){const text=$("message").value.trim();if(!text)return;$("message").value="";add(text,"user");const waiting=add("OLIVER sedang berpikir…","ai");$("send").disabled=true;
+try{if(!config.endpoint){throw new Error("Endpoint backend belum diatur.");}
+const res=await fetch(config.endpoint,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({message:text,system:config.system})});
+if(!res.ok)throw new Error("Server merespons HTTP "+res.status);
+const data=await res.json();waiting.textContent=data.reply||data.message||"Backend tidak mengirim field reply.";
+$("connection").textContent="Backend terhubung";
+}catch(e){waiting.textContent="Belum terhubung ke otak AI.
+"+e.message+"
+
+Pastikan backend OLIVER berjalan dan URL endpoint benar."; $("connection").textContent="Belum terhubung";}
+finally{$("send").disabled=false;}}
+$("send").onclick=send;$("message").addEventListener("keydown",e=>{if(e.key==="Enter"&&!e.shiftKey){e.preventDefault();send();}});
+$("settingsBtn").onclick=$("toggleSettings").onclick=()=>$("settings").classList.toggle("hidden");
+$("saveSettings").onclick=saveConfig;
+$("testConnection").onclick=async()=>{try{const r=await fetch(config.endpoint,{method:"OPTIONS"});$("connection").textContent="Server merespons";}catch(e){$("connection").textContent="Tes gagal: periksa backend";}};
+$("newChat").onclick=()=>{$("chat").innerHTML="";add("Chat baru dimulai. Ada yang bisa saya bantu?","ai");};
+loadConfig();
+</script>
+</body></html>

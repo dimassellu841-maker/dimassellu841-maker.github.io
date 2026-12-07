@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#090909">
+<meta name="description" content="OLIVER-501 | Cybersecurity Researcher, Web Security and Bug Bounty Enthusiast.">
+<title>OLIVER-501 | Security Researcher</title>
+<style>
+:root {
+  --red:#ff303b;
+  --bg:#090909;
+  --panel:#141414;
+  --muted:#aaa;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;background:var(--bg);color:#eee;
+  font-family:Arial,sans-serif;
+}
+header{
+  position:sticky;top:0;z-index:5;
+  background:#0b0b0bf2;border-bottom:1px solid #35191d;
+  padding:18px;display:flex;justify-content:space-between;
+  align-items:center;
+}
+.brand{font-size:20px;font-weight:900;letter-spacing:2px}
+.brand span,.red{color:var(--red)}
+nav{display:flex;gap:15px}
+nav a{color:#bbb;text-decoration:none;font-size:12px}
+nav a:hover{color:var(--red)}
+main{max-width:950px;margin:auto;padding:25px 17px 70px}
+.hero{
+  padding:65px 22px;margin-top:15px;
+  background:radial-gradient(circle at top right,#421319,#151010 55%,#111);
+  border:1px solid #54252c;border-radius:20px;
+}
+.tag{color:#ff6871;font-size:12px;letter-spacing:3px}
+h1{font-size:clamp(35px,8vw,65px);margin:17px 0}
+h1 span{color:var(--red)}
+.hero p{color:#bbb;line-height:1.8;max-width:580px}
+.btn{
+  display:inline-block;margin-top:17px;padding:13px 18px;
+  background:var(--red);border-radius:8px;color:white;
+  text-decoration:none;font-weight:bold;
+}
+section{margin-top:38px}
+h2{font-size:23px;border-left:4px solid var(--red);padding-left:12px}
+.card{
+  background:var(--panel);border:1px solid #303030;
+  border-radius:13px;padding:19px;margin-top:14px;
+}
+.card p{color:var(--muted);line-height:1.7}
+.skills{display:flex;flex-wrap:wrap;gap:10px}
+.skill{
+  border:1px solid #69272f;color:#ff8289;
+  background:#211114;padding:10px 13px;border-radius:8px;
+  font-size:13px;
+}
+footer{text-align:center;color:#777;border-top:1px solid #292929;padding:25px;font-size:12px}
+@media(max-width:520px){
+  nav{gap:9px}nav a{font-size:10px}
+  header{padding:15px 10px}
+  .brand{font-size:16px}
+  .hero{padding:45px 17px}
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">OLIVER<span class="red">-501</span></div>
+  <nav>
+    <a href="#about">ABOUT</a>
+    <a href="#skills">SKILLS</a>
+    <a href="#projects">PROJECTS</a>
+    <a href="#contact">CONTACT</a>
+  </nav>
+</header>
+
+<main>
+  <div class="hero">
+    <div class="tag">CYBERSECURITY PORTFOLIO</div>
+    <h1>HELLO, I'M<br><span>OLIVER-501</span></h1>
+    <p>
+      Security Researcher in Progress.
+      Exploring web security, ethical hacking,
+      Linux environments, and vulnerability research.
+      Learning to make the digital world safer.
+    </p>
+    <a class="btn" href="#projects">EXPLORE MY WORK ↘</a>
+  </div>
+
+  <section id="about">
+    <h2>About Me</h2>
+    <div class="card">
+      <p>
+        Saya adalah seorang cybersecurity enthusiast yang
+        tertarik mempelajari keamanan aplikasi web,
+        penetration testing, networking, dan bug bounty.
+        Saya terus mengembangkan kemampuan melalui
+        pembelajaran dan praktik pada lingkungan yang
+        memiliki izin pengujian.
+      </p>
+    </div>
+  </section>
+
+  <section id="skills">
+    <h2>Technical Interests</h2>
+    <div class="card">
+      <div class="skills">
+        <span class="skill">Web Security</span>
+        <span class="skill">Bug Bounty</span>
+        <span class="skill">Linux</span>
+        <span class="skill">Networking</span>
+        <span class="skill">Penetration Testing</span>
+        <span class="skill">Termux</span>
+        <span class="skill">OWASP</span>
+      </div>
+    </div>
+  </section>
+
+  <section id="projects">
+    <h2>Projects & Research</h2>
+    <div class="card">
+      <h3 class="red">OLIVER-501</h3>
+      <p>Personal cybersecurity learning and research portfolio.</p>
+    </div>
+    <div class="card">
+      <h3 class="red">Security Lab</h3>
+      <p>Learning and practicing web security in authorized lab environments.</p>
+    </div>
+    <div class="card">
+      <h3 class="red">Bug Bounty Research</h3>
+      <p>Studying vulnerability discovery, responsible disclosure, and security reporting.</p>
+    </div>
+  </section>
+
+  <section id="contact">
+    <h2>Contact & Social</h2>
+    <div class="card">
+      <p>GitHub: <a class="red" href="https://github.com/dimassellu841-maker">dimassellu841-maker</a></p>
+      <p>Website: <a class="red" href="https://dimassellu841-maker.github.io">OLIVER-501</a></p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  © 2026 OLIVER-501 | LEARN • RESEARCH • SECURE
+</footer>
+</body>
+</html>
